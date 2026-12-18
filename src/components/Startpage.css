@@ -1,0 +1,44 @@
+
+.start-page {
+  
+  background-color: #000000;
+  
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px 15px;
+  padding: 40px 10px;
+}
+
+.game-card {
+  cursor: pointer;
+  min-width: 0;
+  text-align: center;
+}
+
+.game-card img {
+  width: 100%;
+  aspect-ratio: 1.5 / 1;
+  object-fit: cover;
+  background-color: #ddd;
+  display: block;
+}
+
+.game-card h3 {
+  color: white;
+  font-size: 14px;
+  font-weight: normal;
+  margin-top: 8px;
+}
+
+.game-card:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .game-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
