@@ -44,7 +44,7 @@ jobs:
         run: |
           # Define SSH connection info
           SSH_USER="jetty"
-          APP_NAME="bookdemo"
+          APP_NAME="gamelibraryfrontend"
           REMOTE_PATH="/home/jetty/deployment/site/$APP_NAME/"
 
           # Sync build output to the Droplet using rsync
