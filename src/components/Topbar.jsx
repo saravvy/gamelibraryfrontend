@@ -1,6 +1,7 @@
 
 import { useNavigate } from 'react-router-dom'
 import './Topbar.css'
+import { useAuth } from '../auth/useAuth'
 
 export default function Topbar({
   showBack = false,
@@ -10,6 +11,22 @@ export default function Topbar({
   onSearchChange,
 }) {
   const navigate = useNavigate()
+   const { member, checking,logout } = useAuth()
+   const { isAdmin } = useAuth()
+
+
+  function handleUserClick() {
+    if (member) {
+      navigate('/profile')
+    } else {
+      navigate('/signup')
+    }
+  }
+
+   function handleLogout() {
+    logout()
+    navigate('/')
+  }
 
   return (
     <header className="topbar">
@@ -37,14 +54,31 @@ export default function Topbar({
       </div>
 
       <div className="topbar-right">
-        {showUser && (
+       {showUser && !checking && (
+          <>
+            {member && (
+              <button
+                className="logout-button"
+                onClick={handleLogout}
+              >
+                Log ud
+              </button>
+            )}
+
+            {isAdmin && (
+  <button onClick={() => navigate('/add-game')}>
+    Add Game
+  </button>
+)}
+
           <button
             className="user-button"
-            onClick={() => navigate('/profile')}
+            onClick={handleUserClick}
             aria-label="Profile"
           >
-            <span>●</span>
+            <span>profile</span>
           </button>
+          </>
         )}
       </div>
 

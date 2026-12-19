@@ -1,0 +1,44 @@
+.signup-panel {
+  width: 300px;
+  margin: 80px auto;
+  padding: 25px;
+  background-color: #0000003e;
+  color: white;
+  border-radius: 8px;
+}
+
+.signup-panel p {
+  text-align: center;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signup-form input {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+}
+
+.signup-form button {
+  width: fit-content;
+  display: flex;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  align-self: center;
+}
+
+.signup-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.signup-error {
+  color: #ff0000;
+}

@@ -1,0 +1,47 @@
+
+.profile-page {
+  min-height: 100vh;
+  background-color: #000000;
+  color: white;
+}
+
+.profile-content {
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.profile-options {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.profile-tile {
+  width: 150px;
+  height: 150px;
+  background-color: #0208b442;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+
+.profile-tile:hover {
+  background-color: #00000070;
+}
+
+@media (max-width: 400px) {
+  .profile-options {
+    gap: 12px;
+  }
+
+  .profile-tile {
+    width: 130px;
+    height: 130px;
+  }
+}

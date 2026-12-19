@@ -1,0 +1,42 @@
+.add-game-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.add-game-container h1 {
+  margin-bottom: 10px;
+}
+
+.add-game-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.add-game-form input,
+.add-game-form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.add-game-form textarea {
+  resize: vertical;
+}
+
+.add-game-form button {
+  padding: 12px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.form-error {
+  color: red;
+}
+
+.form-success {
+  color: green;
+}

@@ -7,6 +7,7 @@ export async function request(path, options = {}) {
   })
   if (!response.ok) {
     const error = new Error(`Serveren svarede med fejl ${response.status}. Prøv igen.`)
+      console.log('Backend fejl:', error)
     error.status = response.status
     throw error
   }

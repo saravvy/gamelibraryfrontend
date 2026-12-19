@@ -1,0 +1,50 @@
+
+.library-page {
+  min-height: 100vh;
+  background-color: #000000;
+  color: white;
+}
+
+.library-page main {
+  padding: 20px;
+}
+
+.library-page p {
+    padding-top: 50px;
+  text-align: center;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px 15px;
+  padding: 30px 10px;
+}
+
+.library-card {
+  cursor: pointer;
+  min-width: 0;
+  text-align: center;
+}
+
+.library-card img {
+  width: 100%;
+  aspect-ratio: 1.5 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.library-card h3 {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.library-card:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .library-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
