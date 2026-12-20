@@ -8,7 +8,7 @@ import './GameDetailPage.css'
 
 export default function GameDetailPage() {
   const { gameId } = useParams()
-  const { member, token } = useAuth()
+ const { member, token, isAdmin } = useAuth()
 
   const [game, setGame] = useState(null)
   const [reviews, setReviews] = useState([])
@@ -20,6 +20,8 @@ export default function GameDetailPage() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [reviewError, setReviewError] = useState('')
+
+
 
   const authHeaders = token
     ? { Authorization: `Bearer ${token}` }
@@ -112,7 +114,7 @@ export default function GameDetailPage() {
     const review = {
       stars,
       description: description.trim(),
-      added: new Date().toLocaleDateString('en-CA'),
+     added: new Date().toLocaleDateString('en-CA'),
       user: {
         id: member.id,
       },
@@ -153,6 +155,22 @@ export default function GameDetailPage() {
   if (error || !game) {
     return <p>{error || 'Spillet blev ikke fundet.'}</p>
   }
+
+async function deleteReview(reviewId) {
+  try {
+    await request(`/reviews/${reviewId}`, {
+      method: 'DELETE',
+      headers: authHeaders,
+    })
+
+    setReviews(prevReviews =>
+      prevReviews.filter(review => review.id !== reviewId)
+    )
+  } catch (error) {
+    setReviewError('Kunne ikke slette anmeldelsen.')
+    console.error(error)
+  }
+}
 
   return (
     <div className="game-detail-page">
@@ -226,27 +244,33 @@ export default function GameDetailPage() {
           )}
 
           <div className="review-list">
-            {reviews.length === 0 && (
-              <p>No reviews yet.</p>
-            )}
+  {reviews.length === 0 && (
+    <p>No reviews yet.</p>
+  )}
 
-            {reviews.map(review => (
-              <article className="review-card" key={review.id}>
-                <h3>{review.user?.username || 'User'}</h3>
+  {reviews.map(review => (
+    <article className="review-card" key={review.id}>
+      <h3>{review.user?.username || 'User'}</h3>
 
-                <p className="review-stars">
-                  {'★'.repeat(review.stars)}
-                  {'☆'.repeat(5 - review.stars)}
-                </p>
+      <p className="review-stars">
+        {'★'.repeat(review.stars)}
+        {'☆'.repeat(5 - review.stars)}
+      </p>
 
-                <p>{review.description}</p>
+      <p>{review.description}</p>
 
-                <small>
-                  {review.added ? formatDate(review.added) : ''}
-                </small>
-              </article>
-            ))}
-          </div>
+      <small>
+        {review.added ? formatDate(review.added) : ''}
+      </small>
+
+      {isAdmin && (
+        <button className="delete-review-button" onClick={() => deleteReview(review.id)}>
+          Delete review
+        </button>
+      )}
+    </article>
+  ))}
+</div> 
         </section>
 
       </main>

@@ -31,6 +31,8 @@ export default function Topbar({
   return (
     <header className="topbar">
 
+        <h1>Game Library</h1>
+
       <div className="topbar-left">
         {showBack && (
           <button
@@ -66,8 +68,10 @@ export default function Topbar({
             )}
 
             {isAdmin && (
-  <button onClick={() => navigate('/add-game')}>
-    Add Game
+  <button
+  className="addgame-button"
+   onClick={() => navigate('/add-game')}>
+    +
   </button>
 )}
 
@@ -76,7 +80,7 @@ export default function Topbar({
             onClick={handleUserClick}
             aria-label="Profile"
           >
-            <span>profile</span>
+           👤
           </button>
           </>
         )}
