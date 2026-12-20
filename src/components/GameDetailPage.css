@@ -132,6 +132,24 @@ width: 100%;
   color: #ffaaaa;
 }
 
+.delete-game-section {
+  margin-top: 50px;
+  padding-top: 25px;
+  border-top: 1px solid #ffffff40;
+  display: flex;
+  justify-content: center;
+}
+
+.delete-game-button {
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 30px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
 @media (max-width: 600px) {
   .game-detail-info {
     grid-template-columns: 1fr;

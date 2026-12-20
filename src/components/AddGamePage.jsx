@@ -50,6 +50,7 @@ export default function AddGamePage() {
       })
 
       setSuccess('Game added successfully!')
+      localStorage.removeItem('games')
 
       setForm({
         name: '',

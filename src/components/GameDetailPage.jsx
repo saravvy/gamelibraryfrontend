@@ -5,6 +5,7 @@ import { request, formatDate } from '../api'
 import { useAuth } from '../auth/useAuth'
 import Topbar from './Topbar'
 import './GameDetailPage.css'
+import { useNavigate } from 'react-router-dom'
 
 export default function GameDetailPage() {
   const { gameId } = useParams()
@@ -20,7 +21,7 @@ export default function GameDetailPage() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [reviewError, setReviewError] = useState('')
-
+    const navigate = useNavigate()
 
 
   const authHeaders = token
@@ -172,6 +173,27 @@ async function deleteReview(reviewId) {
   }
 }
 
+async function deleteGame() {
+  const confirmDelete = window.confirm(
+    'Are you sure you want to delete this game?'
+  )
+
+  if (!confirmDelete) return
+
+  try {
+    await request(`/game/${gameId}`, {
+      method: 'DELETE',
+      headers: authHeaders,
+    })
+
+    localStorage.removeItem('games')
+    navigate('/')
+  } catch (error) {
+    console.error(error)
+    setError('Could not delete game.')
+  }
+}
+
   return (
     <div className="game-detail-page">
       <Topbar showBack showUser />
@@ -268,10 +290,23 @@ async function deleteReview(reviewId) {
           Delete review
         </button>
       )}
+
+
     </article>
   ))}
 </div> 
         </section>
+
+        {isAdmin && (
+  <div className="delete-game-section">
+    <button
+      className="delete-game-button"
+      onClick={deleteGame}
+    >
+      Delete Game
+    </button>
+  </div>
+)}
 
       </main>
     </div>
