@@ -31,7 +31,8 @@ export default function Topbar({
   return (
     <header className="topbar">
 
-        <h1>Game Library</h1>
+        <h1 onClick={() => navigate('/')}>Game Library</h1>
+
 
       <div className="topbar-left">
         {showBack && (
