@@ -96,3 +96,55 @@
   color: #30003f;
   font-size: 12px;
 }
+
+@media (max-width: 768px) {
+  .topbar {
+    height: 50px;
+    padding: 0 6px;
+  }
+
+  .topbar-title {
+    font-size: 16px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .topbar-search {
+    width: 120px;
+  }
+
+  .logout-button {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar-title {
+    font-size: 13px;
+  }
+
+  .topbar-search {
+    width: 90px;
+    height: 22px;
+  }
+
+  .back-button,
+  .user-button {
+    width: 18px;
+    height: 18px;
+  }
+
+  .logout-button {
+    padding: 3px 5px;
+    font-size: 9px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    gap: 4px;
+  }
+}
