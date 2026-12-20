@@ -192,7 +192,7 @@ async function deleteReview(reviewId) {
             <p>{game.description}</p>
 
             <p><strong>Developer:</strong> {game.developer}</p>
-            <p><strong>Released:</strong> {game.dateReleased}</p>
+            <p><strong>Released:</strong> {formatDate(game.dateReleased)}</p>
           </div>
         </section>
 

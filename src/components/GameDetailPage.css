@@ -31,21 +31,34 @@ display: flex;
 
 .game-detail-title {
   text-align: center;
+color: black;
+  font-size: 30px;
   margin-bottom: 20px;
+display: block;
+width: 100%;
+ 
 }
 
 .game-detail-info {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px;
-  align-items: center;
+  align-items: start;
+  margin-top: 100px;
 }
 
 .game-detail-image {
   width: 100%;
   aspect-ratio: 1.5 / 1;
   object-fit: cover;
+  margin-top: 20px;
 }
+
+.game-detail-description {
+  min-width: 0;
+  overflow-wrap: break-word;
+} 
+
 
 .game-detail-description h2 {
   font-size: 20px;
