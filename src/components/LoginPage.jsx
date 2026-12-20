@@ -3,6 +3,7 @@ import styles from './LoginPage.module.css'
 import { useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import { Link } from 'react-router-dom'
 
 
 export default function LoginPage() {
@@ -77,6 +78,10 @@ export default function LoginPage() {
         <button type="submit" disabled={busy}>
           {busy ? 'Logging in...' : 'Login'}
         </button>
+
+          <p>
+        Dont have an account? <Link to="/signup">Sign up here</Link>
+      </p>
       </form>
     </section>
   )

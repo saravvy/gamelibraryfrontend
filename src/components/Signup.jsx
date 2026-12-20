@@ -78,9 +78,6 @@ export default function SignupPage() {
         </button>
       </form>
 
-      <p>
-        Har du allerede en konto? <Link to="/login">Log ind her</Link>
-      </p>
     </section>
   )
 }

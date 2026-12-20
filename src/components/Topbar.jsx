@@ -19,7 +19,7 @@ export default function Topbar({
     if (member) {
       navigate('/profile')
     } else {
-      navigate('/signup')
+      navigate('/login')
     }
   }
 
