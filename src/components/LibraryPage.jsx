@@ -7,12 +7,13 @@ import Topbar from './Topbar'
 import './LibraryPage.css'
 
 export default function LibraryPage() {
-  const { member } = useAuth()
+  const { member, token } = useAuth()
   const navigate = useNavigate()
 
   const [games, setGames] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
 
   useEffect(() => {
     if (!member) return
@@ -41,6 +42,25 @@ export default function LibraryPage() {
     return <Navigate to="/login" replace />
   }
 
+  async function handleDelete(event,gameId) {
+     event.stopPropagation()
+  try {
+   
+    await request(`/library/${member.id}/games/${gameId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+
+    setGames(prevGames =>
+      prevGames.filter(game => game.id !== gameId)
+    )
+  } catch (error) {
+    console.error('Could not delete game from library:', error)
+  }
+}
+
   return (
     <div className="library-page">
       <Topbar showBack showUser />
@@ -57,6 +77,7 @@ export default function LibraryPage() {
 
         <div className="library-grid">
           {games.map(game => (
+            
             <div
               className="library-card"
               key={game.id}
@@ -68,7 +89,16 @@ export default function LibraryPage() {
               />
 
               <h3>{game.name}</h3>
+                        <button
+  className="delete-game-button"
+  onClick={(event) => handleDelete(event, game.id)}
+>
+  Remove from Library
+</button>
+
+   
             </div>
+            
           ))}
         </div>
       </main>

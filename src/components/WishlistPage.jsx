@@ -35,6 +35,23 @@ setGames(wishlist.map(item => item.game))
     fetchWishlist()
   }, [member])
 
+   async function handleDelete(gameId) {
+  try {
+    await request(`/wishlist/${member.id}/games/${gameId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+
+    setGames(prevGames =>
+      prevGames.filter(game => game.id !== gameId)
+    )
+  } catch (error) {
+    console.error('Could not delete game from library:', error)
+  }
+}
+
   if (!member) {
     return <Navigate to="/login" replace />
   }
@@ -66,6 +83,12 @@ setGames(wishlist.map(item => item.game))
               />
 
               <h3>{game.name}</h3>
+              <button
+  className="delete-game-button"
+  onClick={() => handleDelete(game.id)}
+>
+  Remove from Wishlist
+</button>
             </div>
           ))}
         </div>
