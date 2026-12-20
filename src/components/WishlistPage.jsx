@@ -7,7 +7,7 @@ import Topbar from './Topbar'
 import './WishlistPage.css'
 
 export default function WishlistPage() {
-  const { member } = useAuth()
+  const { member,token } = useAuth()
   const navigate = useNavigate()
 
   const [games, setGames] = useState([])
@@ -35,7 +35,8 @@ setGames(wishlist.map(item => item.game))
     fetchWishlist()
   }, [member])
 
-   async function handleDelete(gameId) {
+   async function handleDelete(event,gameId) {
+     event.stopPropagation()
   try {
     await request(`/wishlist/${member.id}/games/${gameId}`, {
       method: 'DELETE',
@@ -44,11 +45,11 @@ setGames(wishlist.map(item => item.game))
       },
     })
 
-    setGames(prevGames =>
-      prevGames.filter(game => game.id !== gameId)
-    )
+  const wishlist = await request(`/wishlist/${member.id}`)
+setGames(wishlist.map(item => item.game))
+
   } catch (error) {
-    console.error('Could not delete game from library:', error)
+    console.error('Could not delete game from wishlist:', error)
   }
 }
 
@@ -85,7 +86,7 @@ setGames(wishlist.map(item => item.game))
               <h3>{game.name}</h3>
               <button
   className="delete-game-button"
-  onClick={() => handleDelete(game.id)}
+  onClick={(event) => handleDelete(event, game.id)}
 >
   Remove from Wishlist
 </button>

@@ -42,10 +42,9 @@ export default function LibraryPage() {
     return <Navigate to="/login" replace />
   }
 
-  async function handleDelete(event,gameId) {
+async function handleDelete(event,gameId) {
      event.stopPropagation()
   try {
-   
     await request(`/library/${member.id}/games/${gameId}`, {
       method: 'DELETE',
       headers: {
@@ -53,14 +52,18 @@ export default function LibraryPage() {
       },
     })
 
-    setGames(prevGames =>
-      prevGames.filter(game => game.id !== gameId)
+  const library = await request(`/library/${member.id}`)
+
+    const gameDetails = await Promise.all(
+      library.map(item => request(`/game/${item.gameId}`))
     )
+
+    setGames(gameDetails)
+
   } catch (error) {
     console.error('Could not delete game from library:', error)
   }
 }
-
   return (
     <div className="library-page">
       <Topbar showBack showUser />

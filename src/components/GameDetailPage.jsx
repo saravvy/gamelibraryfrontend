@@ -188,9 +188,10 @@ async function deleteGame() {
 
     localStorage.removeItem('games')
     navigate('/')
-  } catch (error) {
-    console.error(error)
-    setError('Could not delete game.')
+  }   catch (error) {
+    console.error('Delete game failed:', error)
+    console.error('HTTP status:', error.status)
+    setError(`Could not delete game. Error: ${error.message}`)
   }
 }
 
