@@ -12,7 +12,7 @@ export default function LoginPage() {
 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [busy, setBusy] = useState(false)
+
   const [error, setError] = useState('')
 
   const from = location.state?.from
@@ -31,16 +31,14 @@ export default function LoginPage() {
 
   async function submit(event) {
     event.preventDefault()
-    setBusy(true)
+    
     setError('')
 
     try {
       await login(username.trim(), password)
     } catch (error) {
       setError(error.message)
-    } finally {
-      setBusy(false)
-    }
+    } 
   }
 
   return (
@@ -58,7 +56,7 @@ export default function LoginPage() {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           required
-          disabled={busy}
+         
         />
 
         <label htmlFor="password">Password</label>
@@ -70,13 +68,13 @@ export default function LoginPage() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
-          disabled={busy}
+          
         />
 
         {error && <p className={styles.error} role="alert">{error}</p>}
 
-        <button type="submit" disabled={busy}>
-          {busy ? 'Logging in...' : 'Login'}
+        <button type="submit" >
+          Login
         </button>
 
           <p>

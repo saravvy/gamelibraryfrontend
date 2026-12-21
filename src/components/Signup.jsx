@@ -37,9 +37,7 @@ export default function SignupPage() {
           ? 'Brugernavnet er allerede taget.'
           : 'Kunne ikke oprette brugeren. Prøv igen.'
       )
-    } finally {
-      setBusy(false)
-    }
+    } 
   }
 
   return (
@@ -74,7 +72,7 @@ export default function SignupPage() {
         {error && <p className="signup-error" role="alert">{error}</p>}
 
         <button type="submit" disabled={busy}>
-          {busy ? 'Opretter bruger...' : 'Opret bruger'}
+         Sign up
         </button>
       </form>
 
